@@ -83,8 +83,8 @@ How is yours; this skill gives no formula. Give every figure as a range, wide wh
 recordings are thin. Where they carry no figure, save none and say so.
 
 - Thresholds and zones for each sport and each measure the recordings carry.
-- A load for every recorded training, on one scale for every sport: 100 is one hour at that
-  sport's threshold.
+- A load for every recorded training that is held (brought in in step 2), on one scale for every
+  sport: 100 is one hour at that sport's threshold. A training that is not held gets no load.
 - VO2max for run and ride through the year: one value about every month or two.
 - Finish time ranges: for a runner 5 km, 10 km, half marathon and marathon.
 
@@ -93,8 +93,10 @@ recordings are thin. Where they carry no figure, save none and say so.
 In this order, with save_estimates; its description and input schema give the fields.
 
 1. Zones: one set for each sport and measure, with its threshold.
-2. Every recorded training, oldest first, up to 20 a call. Send history_from in the first call
-   and read_through with every call.
+2. The load of every held recorded training, oldest first, up to 20 a call, by the run of its
+   line (either name of a training held once). Its sport, date and duration are the held
+   training's. A load for a training that is not held is refused: bring it in first. Send
+   history_from in the first call and read_through with every call.
 3. VO2max, oldest first, one value for a sport a call.
 4. Predictions.
 5. The athlete profile, with set_profile: the highest heart rate you saw, the sports, the usual
