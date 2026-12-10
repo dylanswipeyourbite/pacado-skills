@@ -60,11 +60,11 @@ the whole repository, and Claude takes one skill per ZIP.
 ### Claude, as a plugin
 
 Where your Claude shows plugins, add this repository as a marketplace by its address,
-`dylanswipeyourbite/pacado-skills`, and install the plugin `pacado`. It brings the Pacado connector and the
+`pacadoruns/skills`, and install the plugin `pacado`. It brings the Pacado connector and the
 skill together. In Claude Code:
 
 ```
-/plugin marketplace add dylanswipeyourbite/pacado-skills
+/plugin marketplace add pacadoruns/skills
 /plugin install pacado@pacado-skills
 ```
 
@@ -82,7 +82,7 @@ Where your assistant can open links, paste this into a chat:
 ### From a command line
 
 ```
-npx skills add dylanswipeyourbite/pacado-skills
+npx skills add pacadoruns/skills
 ```
 
 ## Questions
