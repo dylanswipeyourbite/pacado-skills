@@ -8,9 +8,11 @@ description: "Use once, when the athlete asks for their first read: bring up to 
 Where the athlete stands, worked out by you from up to a year of their own recorded trainings.
 One chat, start to finish.
 
-The schedule's reader fetches the original files from Garmin, or you carry them from Strava's
-connector. The schedule unwraps them and hands them back small enough to read a year at once. The schedule counts the seconds in each zone; the thinking is yours: the
-zones, the load of every training, VO2max and the predictions. Your figures are saved in the schedule; your read is given in the chat.
+You carry the original files from Garmin or from Strava's connector to the schedule, without
+opening them. The schedule unwraps and normalizes them and hands them back small enough to read a
+year at once. The schedule counts the seconds in each zone; the thinking is yours: the zones, the
+load of every training, VO2max and the predictions. Your figures are saved in the schedule; your
+read is given in the chat.
 
 Do only what is written here. Set nothing up, read no schedule, and ask the athlete nothing before
 the read except the questions in step 1.
@@ -28,41 +30,56 @@ weight, ask the athlete their body weight in kg, once; they may leave it out.
 
 ## 2. Bring the trainings in
 
-Look through your own tool list for a source of recorded trainings.
+You carry the files yourself, from the source to the schedule, without opening them; the schedule
+reads no source. That needs a place where you can run a command: your own sandbox in a chat (code
+execution), or the athlete's computer. Where you can run none, nothing is brought in: tell the
+athlete in two lines that bringing trainings in needs Claude on the web or the desktop with code
+execution on, or Claude Code on a computer, and go on only with what the schedule already holds.
+Never read a source's recorded data into the chat in its place.
 
-- Garmin: call start_import with source "garmin" for the last 365 days, a few months a call,
-  oldest first, and the same call again while its answer says left is above 0. The schedule's
-  reader fetches the files with the key the athlete linked. Each answer says what was stored or
-  not stored, and carries owed; its stored holds the trainings' lines, which you read in step 3. When it answers no_key or
-  key_refused, call link_garmin_key: it shows the athlete a card to paste their Garmin key into,
-  once. Tell them in two lines that the key goes into the card, not into the chat (where no
-  card shows: on the website at link_at), and that you go on when they say it is done; never
-  ask for the key itself. Go on with Strava if that is connected. When not_stored names too_many, go on with what is in and say so in the read.
-- Strava's own connector, where you can run a command: list the last 365 days with its list tool
-  (100 a call, by cursor) and call start_import once. A training whose elapsed_time in the list is
-  1,200 seconds or more: ask its streams tool for all twelve streams (time, location, heart_rate,
-  watts, cadence, distance, altitude, velocity_smooth, grade_adjusted_speed, grade_smooth, moving,
-  temp) with no resolution, so that the host saves the answer to a file (it saves only a large
-  one). Post that file as start_import says, without opening it, with Strava's id, start_local and
-  sport_type; the answer holds the training's line, which you read in step 3. Several files may
-  go in one command, one post each; every post answers its own line. A shorter training:
-  do not ask for its full streams and do not import it; it stays in the read from the list's
-  figures, and for detail ask its streams tool with a resolution of a few hundred points and read
-  that in the chat. When a full answer comes into the chat anyway, do not copy it out by hand:
-  leave that training out of the import and say so in the read; so for a post answered too_large. A ticket lasts 30 minutes; 500
-  files a day.
-- Strava's connector where you can run no command (a browser or phone chat): nothing is brought in.
-  You read from it in the chat in step 3.
+Call start_import once: it answers ticket, send_to, latest and garmin_key. Then look through your
+own tool list and this skill's folder for a source of recorded trainings.
+
+- Garmin: this skill's scripts/garmin_carry.py. When garmin_key is none or refused, first call
+  link_garmin_key: it shows the athlete a card to paste their Garmin key into, once. Tell them
+  in two lines that the key goes into the card, not into the chat (where no card shows: on the
+  website at link_at), and go on when they say it is done. Then run the script with python3:
+  --send-to and --ticket from start_import, and --from and --to for the last 365 days, a few
+  months a run, oldest first, and the same run again while its output says left is above 0. The
+  script fetches the key from the schedule with the ticket, reads Garmin and posts the files;
+  neither the key nor a file enters the chat. Its output says what was sent or not sent, and
+  carries owed; its sent holds the trainings' lines, which you read in step 3.
+  - state no_key or key_refused: link_garmin_key, as above.
+  - state garmin_blocked or schedule_blocked: the place you run in may not reach the host the
+    output names. Tell the athlete to allow that host once (in Claude: Settings, Capabilities,
+    the websites code execution may reach), and go on when they say it is done.
+  - state garmin_slow_down, or stopped_by: Garmin asked to wait. Go on with what is in, run the
+    rest once more later in this chat, and say in the read what is still missing.
+  - state ticket: the ticket ran out; call start_import again.
+  - not_sent with too_many: go on with what is in and say so in the read.
+  Go on with Strava if that is connected.
+- Strava's own connector: list the last 365 days with its list tool (100 a call, by cursor). A
+  training whose elapsed_time in the list is 1,200 seconds or more: ask its streams tool for all
+  twelve streams (time, location, heart_rate, watts, cadence, distance, altitude,
+  velocity_smooth, grade_adjusted_speed, grade_smooth, moving, temp) with no resolution, so that
+  the host saves the answer to a file (it saves only a large one). Post that file as
+  start_import says, without opening it, with Strava's id, start_local and sport_type; the
+  answer holds the training's line, which you read in step 3. Several files may go in one
+  command, one post each; every post answers its own line. A shorter training: do not ask for
+  its streams and do not import it; it is in the read only by the list's figures. When a full
+  answer comes into the chat anyway, do not copy it out by hand: leave that training out of the
+  import and say so in the read; so for a post answered too_large. A ticket lasts 30 minutes;
+  500 files a day.
 - A year is the most, not a target: with less recorded, read what there is. An older recorded
   training the athlete names (a race, a best) is brought in as well, by its date.
 - With both sources connected, bring both in. A training both hold is held once: the import answers
   stored: same with the held training's line, and its also names the other source. Save one load per
   line, never one for each source.
-- Never ask for a key, a password or a token, and never print one.
+- Never ask for a key, a password or a token, and never open or print one.
 
 ## 3. Read
 
-1. The lines the import answered in step 2 are the year, and they are what you work from; read
+1. The lines the carry answered in step 2 are the year, and they are what you work from; read
    each answer first: accepted or not, and owed (loads: trainings without a load; zones: sports
    with trainings and no zones; since: trainings that came in after zones, VO2max and predictions
    were last saved). A line gives a recorded training's sport, date and totals, the seconds at each heart rate, speed and
@@ -70,13 +87,11 @@ Look through your own tool list for a source of recorded trainings.
    you. Call list_recorded with detail: "history" only for the dates of the 365 days that no
    answer of this chat covered (trainings held before: already_held above 0, or a latest in
    start_import's answer), oldest range first, following next_from while more is true.
-2. Nothing held and no source: tell the athlete in two lines that nothing is connected to read
-   from, that /help/garmin/runs-to-your-assistant says how, and stop.
+2. Nothing held and nothing brought in: tell the athlete in two lines that there is nothing to
+   read yet, that /help/garmin/runs-to-your-assistant says how trainings come in, and stop.
 3. Call get_recorded only for the recorded trainings you want to see closer (the hardest efforts,
    a race, one that looks odd), with every_s of 5 to 30. A dozen or two at most.
-4. Where nothing was brought in from Strava's connector: list the year, then ask for per-second
-   data only for the recorded trainings you chose.
-5. Use only what was recorded: time, distance, heart rate, speed, power, cadence, elevation.
+4. Use only what was recorded: time, distance, heart rate, speed, power, cadence, elevation.
    Never use a platform's own derived figures (zones, VO2max, load, status, predictions), and
    never fill in a number you cannot see.
 

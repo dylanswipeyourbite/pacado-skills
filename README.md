@@ -89,10 +89,11 @@ npx skills add pacadoruns/skills
 
 ### How do I get Claude to read my Garmin runs?
 
-Link your own Garmin key once on your Pacado account page. Claude, on a phone, the web or a
-computer, then asks Pacado to bring your recorded trainings in and reads them lap by lap.
-Nothing is installed. The steps are on
-[Link your Garmin data to Claude or ChatGPT](https://pacado.run/en/help/garmin/runs-to-your-assistant).
+Link your own Garmin key once at Pacado. With this skill, Claude fetches your recorded trainings
+from Garmin itself, hands each file to Pacado unopened, and reads them back lap by lap. Pacado
+never reads from Garmin. It works in Claude on the web and the desktop app with code execution
+on, after you allow two websites once, and in Claude Code. The steps are on
+[Link your Garmin data to Claude](https://pacado.run/en/help/garmin/runs-to-your-assistant).
 
 ### Can an assistant work out my heart rate zones and VO2max from my own trainings?
 
