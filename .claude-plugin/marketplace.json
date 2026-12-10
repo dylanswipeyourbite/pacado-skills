@@ -1,0 +1,15 @@
+{
+  "name": "pacado-skills",
+  "description": "Skills for an AI assistant that works with Pacado, a runner's training schedule: the first read of up to a year of recorded trainings from Garmin or Strava.",
+  "owner": {
+    "name": "Pacado",
+    "url": "https://pacado.run"
+  },
+  "plugins": [
+    {
+      "name": "pacado",
+      "source": "./",
+      "description": "Skills for an AI assistant that works with Pacado, a runner's training schedule: the first read of up to a year of recorded trainings from Garmin or Strava."
+    }
+  ]
+}

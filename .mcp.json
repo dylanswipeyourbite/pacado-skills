@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "pacado": {
+      "type": "http",
+      "url": "https://mcp.pacado.run/mcp"
+    }
+  }
+}

@@ -1,0 +1,108 @@
+---
+name: first-read
+description: "Use once, when the athlete asks for their first read: bring up to a year of their recorded trainings into the schedule, read them back in compact form, save zones, VO2max, predictions, a load for every training and the athlete profile, and tell the athlete where they stand."
+---
+
+# First read
+
+Where the athlete stands, worked out by you from up to a year of their own recorded trainings.
+One chat, start to finish.
+
+The athlete's source sends the original files to the schedule, or you carry them from Strava's
+connector. The schedule unwraps them and hands them back small enough to read a year at once. The thinking is yours: the schedule works out no
+zone, load or prediction. Your figures are saved in the schedule; your read is given in the chat.
+
+Do only what is written here. Set nothing up, read no schedule, and ask the athlete nothing before
+the read.
+
+## 1. Bring the trainings in
+
+Look through your own tool list for a source of recorded trainings.
+
+- A reader that sends files to the schedule (the Garmin reader has list_runs and send_runs): call
+  start_import for a ticket, then send_runs with it for the last 365 days, a few months a call,
+  repeating while the answer lists ids in left. A ticket lasts 30 minutes; take a new one when it
+  ends. When the schedule answers too_many, go on with what is in and say so in the read.
+- Strava's own connector, where you can run a command: list the last 365 days with its list tool
+  (100 a call, by cursor) and call start_import once. A training whose elapsed_time in the list is
+  1,200 seconds or more: ask its streams tool for all twelve streams (time, location, heart_rate,
+  watts, cadence, distance, altitude, velocity_smooth, grade_adjusted_speed, grade_smooth, moving,
+  temp) with no resolution, so that the host saves the answer to a file (it saves only a large
+  one). Post that file as start_import says, without opening it, with Strava's id, start_local and
+  sport_type; the answer holds the training's line, which you read in step 2. A shorter training:
+  do not ask for its full streams and do not import it; it stays in the read from the list's
+  figures, and for detail ask its streams tool with a resolution of a few hundred points and read
+  that in the chat. When a full answer comes into the chat anyway, do not copy it out by hand:
+  leave that training out of the import and say so in the read; so for a post answered too_large. A ticket lasts 30 minutes; 500
+  files a day.
+- Strava's connector where you can run no command (a browser or phone chat): nothing is brought in.
+  You read from it in the chat in step 2.
+- A year is the most, not a target: with less recorded, read what there is. An older recorded
+  training the athlete names (a race, a best) is brought in as well, by its date.
+- Never ask for a key, a password or a token, and never print one.
+
+## 2. Read
+
+1. Call list_recorded with detail: "history" for the last 365 days, oldest range first, following
+   next_from while more is true. A line gives a recorded training's sport, date and totals, the
+   seconds at each heart rate, speed and power, and its best 1, 5, 20 and 60 minutes. This is the
+   year, and it is what you work from.
+2. Nothing held and no source: tell the athlete in two lines that nothing is connected to read
+   from, that /help/garmin/runs-to-your-assistant says how, and stop.
+3. Call get_recorded only for the recorded trainings you want to see closer (the hardest efforts,
+   a race, one that looks odd), with every_s of 5 to 30. A dozen or two at most.
+4. Where nothing was brought in from Strava's connector: list the year, then ask for per-second
+   data only for the recorded trainings you chose.
+5. Use only what was recorded: time, distance, heart rate, speed, power, cadence, elevation.
+   Never use a platform's own derived figures (zones, VO2max, load, status, predictions), and
+   never fill in a number you cannot see.
+
+## 3. Work it out
+
+How is yours; this skill gives no formula. Give every figure as a range, wide where the
+recordings are thin. Where they carry no figure, save none and say so.
+
+- Thresholds and zones for each sport and each measure the recordings carry.
+- A load for every recorded training, on one scale for every sport: 100 is one hour at that
+  sport's threshold.
+- VO2max for run and ride through the year: one value about every month or two.
+- Finish time ranges: for a runner 5 km, 10 km, half marathon and marathon.
+
+## 4. Save
+
+In this order, with save_estimates; its description and input schema give the fields.
+
+1. Zones: one set for each sport and measure, with its threshold.
+2. Every recorded training, oldest first, up to 20 a call. Send history_from in the first call
+   and read_through with every call.
+3. VO2max, oldest first, one value for a sport a call.
+4. Predictions.
+5. The athlete profile, with set_profile: the highest heart rate you saw, the sports, the usual
+   week as the recordings show it, and the sources.
+
+When a call is refused, mend what it names and send it again; do not skip a training.
+
+## 5. The read
+
+Call get_estimates once, now, for fitness, fatigue and form as the schedule works them out from
+your loads. Then give the read in the athlete's language, in plain words, short enough to read in
+two minutes:
+
+1. What you read: how many recorded trainings, from when to when, from which source.
+2. Where the athlete stands today: fitness, fatigue and form.
+3. Thresholds and zones, VO2max and how it moved through the year, and the finish time ranges.
+4. How the time was spread over low, medium and high.
+5. What you noticed: three to five findings of your own, things the recordings show that the
+   athlete may not know. Each names the recorded trainings and figures it rests on. This part is
+   yours: look for what is there, not for what a list expects.
+6. One line: the figures are on the Estimates screen, and a save can be undone for 30 days.
+
+Every figure you say is one you saved or one a tool answered. Say what the recordings show; give
+no verdict on it and do not tell the athlete what to do about it.
+
+## If something stops you
+
+- The chat runs out: say how far you got. A next chat calls get_estimates first and carries on
+  after read_through.
+- A tool answers that heart rate may not be stored, or that the schedule is not available: say
+  so in one line and stop.
