@@ -29,15 +29,16 @@ Look through your own tool list for a source of recorded trainings.
 
 - A reader that sends files to the schedule (the Garmin reader has list_runs and send_runs): call
   start_import for a ticket, then send_runs with it for the last 365 days, a few months a call,
-  repeating while the answer lists ids in left. A ticket lasts 30 minutes; take a new one when it
-  ends. When the schedule answers too_many, go on with what is in and say so in the read.
+  repeating while the answer lists ids in left. Each answer's sent holds the trainings' lines,
+  which you read in step 3. A ticket lasts 30 minutes; take a new one when it ends. When the schedule answers too_many, go on with what is in and say so in the read.
 - Strava's own connector, where you can run a command: list the last 365 days with its list tool
   (100 a call, by cursor) and call start_import once. A training whose elapsed_time in the list is
   1,200 seconds or more: ask its streams tool for all twelve streams (time, location, heart_rate,
   watts, cadence, distance, altitude, velocity_smooth, grade_adjusted_speed, grade_smooth, moving,
   temp) with no resolution, so that the host saves the answer to a file (it saves only a large
   one). Post that file as start_import says, without opening it, with Strava's id, start_local and
-  sport_type; the answer holds the training's line, which you read in step 3. A shorter training:
+  sport_type; the answer holds the training's line, which you read in step 3. Several files may
+  go in one command, one post each; every post answers its own line. A shorter training:
   do not ask for its full streams and do not import it; it stays in the read from the list's
   figures, and for detail ask its streams tool with a resolution of a few hundred points and read
   that in the chat. When a full answer comes into the chat anyway, do not copy it out by hand:
@@ -54,10 +55,12 @@ Look through your own tool list for a source of recorded trainings.
 
 ## 3. Read
 
-1. Call list_recorded with detail: "history" for the last 365 days, oldest range first, following
-   next_from while more is true. A line gives a recorded training's sport, date and totals, the
-   seconds at each heart rate, speed and power, and its best 1, 5, 20 and 60 minutes. This is the
-   year, and it is what you work from.
+1. The lines the import answered in step 2 are the year, and they are what you work from. A line
+   gives a recorded training's sport, date and totals, the seconds at each heart rate, speed and
+   power, and its best 1, 5, 20 and 60 minutes. Do not list again what an answer already gave
+   you. Call list_recorded with detail: "history" only for the dates of the 365 days that no
+   answer of this chat covered (trainings held before: already_held above 0, or a latest in
+   start_import's answer), oldest range first, following next_from while more is true.
 2. Nothing held and no source: tell the athlete in two lines that nothing is connected to read
    from, that /help/garmin/runs-to-your-assistant says how, and stop.
 3. Call get_recorded only for the recorded trainings you want to see closer (the hardest efforts,
