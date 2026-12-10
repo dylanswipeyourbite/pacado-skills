@@ -39,6 +39,9 @@ Look through your own tool list for a source of recorded trainings.
   You read from it in the chat in step 2.
 - A year is the most, not a target: with less recorded, read what there is. An older recorded
   training the athlete names (a race, a best) is brought in as well, by its date.
+- With both sources connected, bring both in. A training both hold is held once: the import answers
+  stored: same with the held training's line, and its also names the other source. Save one load per
+  line, never one for each source.
 - Never ask for a key, a password or a token, and never print one.
 
 ## 2. Read
