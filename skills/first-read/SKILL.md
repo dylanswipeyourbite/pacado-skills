@@ -34,9 +34,10 @@ Look through your own tool list for a source of recorded trainings.
   oldest first, and the same call again while its answer says left is above 0. The schedule's
   reader fetches the files with the key the athlete linked. Each answer says what was stored or
   not stored, and carries owed; its stored holds the trainings' lines, which you read in step 3. When it answers no_key or
-  key_refused, tell the athlete in two lines that their Garmin key is linked once, on the
-  website at link_at, and that you go on when they say it is done; go on with Strava if that
-  is connected. When not_stored names too_many, go on with what is in and say so in the read.
+  key_refused, call link_garmin_key: it shows the athlete a card to paste their Garmin key into,
+  once. Tell them in two lines that the key goes into the card, not into the chat (where no
+  card shows: on the website at link_at), and that you go on when they say it is done; never
+  ask for the key itself. Go on with Strava if that is connected. When not_stored names too_many, go on with what is in and say so in the read.
 - Strava's own connector, where you can run a command: list the last 365 days with its list tool
   (100 a call, by cursor) and call start_import once. A training whose elapsed_time in the list is
   1,200 seconds or more: ask its streams tool for all twelve streams (time, location, heart_rate,
