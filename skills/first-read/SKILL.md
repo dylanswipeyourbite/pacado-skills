@@ -9,8 +9,8 @@ Where the athlete stands, worked out by you from up to a year of their own recor
 One chat, start to finish.
 
 The schedule's reader fetches the original files from Garmin, or you carry them from Strava's
-connector. The schedule unwraps them and hands them back small enough to read a year at once. The thinking is yours: the schedule works out no
-zone, load or prediction. Your figures are saved in the schedule; your read is given in the chat.
+connector. The schedule unwraps them and hands them back small enough to read a year at once. The schedule counts the seconds in each zone; the thinking is yours: the
+zones, the load of every training, VO2max and the predictions. Your figures are saved in the schedule; your read is given in the chat.
 
 Do only what is written here. Set nothing up, read no schedule, and ask the athlete nothing before
 the read except the questions in step 1.
@@ -32,8 +32,8 @@ Look through your own tool list for a source of recorded trainings.
 
 - Garmin: call start_import with source "garmin" for the last 365 days, a few months a call,
   oldest first, and the same call again while its answer says left is above 0. The schedule's
-  reader fetches the files with the key the athlete linked. Each answer's stored holds the
-  trainings' lines, which you read in step 3. When it answers no_key or
+  reader fetches the files with the key the athlete linked. Each answer says what was stored or
+  not stored, and carries owed; its stored holds the trainings' lines, which you read in step 3. When it answers no_key or
   key_refused, tell the athlete in two lines that their Garmin key is linked once, on the
   website at link_at, and that you go on when they say it is done; go on with Strava if that
   is connected. When not_stored names too_many, go on with what is in and say so in the read.
@@ -61,8 +61,10 @@ Look through your own tool list for a source of recorded trainings.
 
 ## 3. Read
 
-1. The lines the import answered in step 2 are the year, and they are what you work from. A line
-   gives a recorded training's sport, date and totals, the seconds at each heart rate, speed and
+1. The lines the import answered in step 2 are the year, and they are what you work from; read
+   each answer first: accepted or not, and owed (loads: trainings without a load; zones: sports
+   with trainings and no zones; since: trainings that came in after zones, VO2max and predictions
+   were last saved). A line gives a recorded training's sport, date and totals, the seconds at each heart rate, speed and
    power, and its best 1, 5, 20 and 60 minutes. Do not list again what an answer already gave
    you. Call list_recorded with detail: "history" only for the dates of the 365 days that no
    answer of this chat covered (trainings held before: already_held above 0, or a latest in
@@ -84,7 +86,8 @@ recordings are thin. Where they carry no figure, save none and say so.
 
 - Thresholds and zones for each sport and each measure the recordings carry.
 - A load for every recorded training that is held (brought in in step 2), on one scale for every
-  sport: 100 is one hour at that sport's threshold. A training that is not held gets no load.
+  sport: 100 is one hour at that sport's threshold. A training that is not held gets no load. The
+  schedule counts the seconds in each zone and the low, medium and high seconds; you do not.
 - VO2max for run and ride through the year: one value about every month or two.
 - Finish time ranges: for a runner 5 km, 10 km, half marathon and marathon.
 
@@ -92,10 +95,13 @@ recordings are thin. Where they carry no figure, save none and say so.
 
 In this order, with save_estimates; its description and input schema give the fields.
 
-1. Zones: one set for each sport and measure, with its threshold.
-2. The load of every held recorded training, oldest first, up to 20 a call, by the run of its
-   line (either name of a training held once). Its sport, date and duration are the held
-   training's. A load for a training that is not held is refused: bring it in first. Send
+1. Zones: one set for each sport and measure, with its threshold; first for each sport that
+   owed.zones names.
+2. Read the lines again with list_recorded, detail "history" and owed: true (following next_from):
+   each line without a load now carries the seconds counted against your zones. Then the load of
+   every held recorded training, oldest first, up to 20 a call, by the run of its line (either
+   name of a training held once). Its sport, date and duration are the held training's, and the
+   schedule counts its seconds in each zone when it saves. A load for a training that is not held is refused: bring it in first. Send
    history_from in the first call and read_through with every call.
 3. VO2max, oldest first, one value for a sport a call.
 4. Predictions.
@@ -114,7 +120,7 @@ two minutes:
 1. What you read: how many recorded trainings, from when to when, from which source.
 2. Where the athlete stands today: fitness, fatigue and form.
 3. Thresholds and zones, VO2max and how it moved through the year, and the finish time ranges.
-4. How the time was spread over low, medium and high.
+4. How the time was spread over low, medium and high, from the counted seconds.
 5. What you noticed: three to five findings of your own, things the recordings show that the
    athlete may not know. Each names the recorded trainings and figures it rests on. This part is
    yours: look for what is there, not for what a list expects.
