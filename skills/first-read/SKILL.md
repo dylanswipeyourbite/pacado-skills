@@ -13,7 +13,7 @@ connector. The schedule unwraps them and hands them back small enough to read a 
 zone, load or prediction. Your figures are saved in the schedule; your read is given in the chat.
 
 Do only what is written here. Set nothing up, read no schedule, and ask the athlete nothing before
-the read except the heart rate question in step 1.
+the read except the questions in step 1.
 
 ## 1. Heart rate
 
@@ -23,6 +23,8 @@ set_heart_rate_consent gives to the athlete, in their language, wait for the ans
 with that tool before you bring anything in. When the answer is no, or the trainings carry no heart
 rate, go on: they come in without heart rate, and you work nothing out from heart rate (no zones or
 zone seconds in heart rate, no heart rates in the profile).
+When heart_rate_consent is true, now or from before, and the profile get_estimates gave holds no
+weight, ask the athlete their body weight in kg, once; they may leave it out.
 
 ## 2. Bring the trainings in
 
@@ -96,7 +98,8 @@ In this order, with save_estimates; its description and input schema give the fi
 3. VO2max, oldest first, one value for a sport a call.
 4. Predictions.
 5. The athlete profile, with set_profile: the highest heart rate you saw, the sports, the usual
-   week as the recordings show it, and the sources.
+   week as the recordings show it, the sources, and the weight: the one the athlete gave in step 1,
+   or the one the profile already holds, since the call replaces the whole profile.
 
 When a call is refused, mend what it names and send it again; do not skip a training.
 
