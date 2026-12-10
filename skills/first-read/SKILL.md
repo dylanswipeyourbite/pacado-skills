@@ -13,9 +13,17 @@ connector. The schedule unwraps them and hands them back small enough to read a 
 zone, load or prediction. Your figures are saved in the schedule; your read is given in the chat.
 
 Do only what is written here. Set nothing up, read no schedule, and ask the athlete nothing before
-the read.
+the read except the heart rate question in step 1.
 
-## 1. Bring the trainings in
+## 1. Heart rate
+
+Call get_estimates. Its heart_rate_consent says whether the athlete agreed to store heart rate. What
+you save in step 5 is worked out from it, and a training brought in without it has no heart rate.
+When it is false, put the question that set_heart_rate_consent gives to the athlete, in their
+language, wait for the answer and record it with that tool before you bring anything in. When the
+answer is no, say in one line that the first read cannot be saved without it, and stop.
+
+## 2. Bring the trainings in
 
 Look through your own tool list for a source of recorded trainings.
 
@@ -29,14 +37,14 @@ Look through your own tool list for a source of recorded trainings.
   watts, cadence, distance, altitude, velocity_smooth, grade_adjusted_speed, grade_smooth, moving,
   temp) with no resolution, so that the host saves the answer to a file (it saves only a large
   one). Post that file as start_import says, without opening it, with Strava's id, start_local and
-  sport_type; the answer holds the training's line, which you read in step 2. A shorter training:
+  sport_type; the answer holds the training's line, which you read in step 3. A shorter training:
   do not ask for its full streams and do not import it; it stays in the read from the list's
   figures, and for detail ask its streams tool with a resolution of a few hundred points and read
   that in the chat. When a full answer comes into the chat anyway, do not copy it out by hand:
   leave that training out of the import and say so in the read; so for a post answered too_large. A ticket lasts 30 minutes; 500
   files a day.
 - Strava's connector where you can run no command (a browser or phone chat): nothing is brought in.
-  You read from it in the chat in step 2.
+  You read from it in the chat in step 3.
 - A year is the most, not a target: with less recorded, read what there is. An older recorded
   training the athlete names (a race, a best) is brought in as well, by its date.
 - With both sources connected, bring both in. A training both hold is held once: the import answers
@@ -44,7 +52,7 @@ Look through your own tool list for a source of recorded trainings.
   line, never one for each source.
 - Never ask for a key, a password or a token, and never print one.
 
-## 2. Read
+## 3. Read
 
 1. Call list_recorded with detail: "history" for the last 365 days, oldest range first, following
    next_from while more is true. A line gives a recorded training's sport, date and totals, the
@@ -60,7 +68,7 @@ Look through your own tool list for a source of recorded trainings.
    Never use a platform's own derived figures (zones, VO2max, load, status, predictions), and
    never fill in a number you cannot see.
 
-## 3. Work it out
+## 4. Work it out
 
 How is yours; this skill gives no formula. Give every figure as a range, wide where the
 recordings are thin. Where they carry no figure, save none and say so.
@@ -71,7 +79,7 @@ recordings are thin. Where they carry no figure, save none and say so.
 - VO2max for run and ride through the year: one value about every month or two.
 - Finish time ranges: for a runner 5 km, 10 km, half marathon and marathon.
 
-## 4. Save
+## 5. Save
 
 In this order, with save_estimates; its description and input schema give the fields.
 
@@ -85,7 +93,7 @@ In this order, with save_estimates; its description and input schema give the fi
 
 When a call is refused, mend what it names and send it again; do not skip a training.
 
-## 5. The read
+## 6. The read
 
 Call get_estimates once, now, for fitness, fatigue and form as the schedule works them out from
 your loads. Then give the read in the athlete's language, in plain words, short enough to read in
