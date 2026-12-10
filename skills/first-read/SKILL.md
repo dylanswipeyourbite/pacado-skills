@@ -17,11 +17,12 @@ the read except the heart rate question in step 1.
 
 ## 1. Heart rate
 
-Call get_estimates. Its heart_rate_consent says whether the athlete agreed to store heart rate. What
-you save in step 5 is worked out from it, and a training brought in without it has no heart rate.
-When it is false, put the question that set_heart_rate_consent gives to the athlete, in their
-language, wait for the answer and record it with that tool before you bring anything in. When the
-answer is no, say in one line that the first read cannot be saved without it, and stop.
+Call get_estimates. Its heart_rate_consent says whether the athlete agreed to store heart rate.
+When it is false and the trainings to be read carry heart rate, put the question that
+set_heart_rate_consent gives to the athlete, in their language, wait for the answer and record it
+with that tool before you bring anything in. When the answer is no, or the trainings carry no heart
+rate, go on: they come in without heart rate, and you work nothing out from heart rate (no zones or
+zone seconds in heart rate, no heart rates in the profile).
 
 ## 2. Bring the trainings in
 
