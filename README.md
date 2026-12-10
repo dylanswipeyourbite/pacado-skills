@@ -89,8 +89,9 @@ npx skills add dylanswipeyourbite/pacado-skills
 
 ### How do I get Claude to read my Garmin runs?
 
-With the ready-made Garmin reader, which runs on your own computer with your own Garmin key and
-sends your recorded trainings to Pacado. The steps are on
+Link your own Garmin key once on your Pacado account page. Claude, on a phone, the web or a
+computer, then asks Pacado to bring your recorded trainings in and reads them lap by lap.
+Nothing is installed. The steps are on
 [Link your Garmin data to Claude or ChatGPT](https://pacado.run/en/help/garmin/runs-to-your-assistant).
 
 ### Can an assistant work out my heart rate zones and VO2max from my own trainings?

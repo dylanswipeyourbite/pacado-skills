@@ -8,7 +8,7 @@ description: "Use once, when the athlete asks for their first read: bring up to 
 Where the athlete stands, worked out by you from up to a year of their own recorded trainings.
 One chat, start to finish.
 
-The athlete's source sends the original files to the schedule, or you carry them from Strava's
+The schedule's reader fetches the original files from Garmin, or you carry them from Strava's
 connector. The schedule unwraps them and hands them back small enough to read a year at once. The thinking is yours: the schedule works out no
 zone, load or prediction. Your figures are saved in the schedule; your read is given in the chat.
 
@@ -28,10 +28,13 @@ zone seconds in heart rate, no heart rates in the profile).
 
 Look through your own tool list for a source of recorded trainings.
 
-- A reader that sends files to the schedule (the Garmin reader has list_runs and send_runs): call
-  start_import for a ticket, then send_runs with it for the last 365 days, a few months a call,
-  repeating while the answer lists ids in left. Each answer's sent holds the trainings' lines,
-  which you read in step 3. A ticket lasts 30 minutes; take a new one when it ends. When the schedule answers too_many, go on with what is in and say so in the read.
+- Garmin: call start_import with source "garmin" for the last 365 days, a few months a call,
+  oldest first, and the same call again while its answer says left is above 0. The schedule's
+  reader fetches the files with the key the athlete linked. Each answer's stored holds the
+  trainings' lines, which you read in step 3. When it answers no_key or
+  key_refused, tell the athlete in two lines that their Garmin key is linked once, on the
+  website at link_at, and that you go on when they say it is done; go on with Strava if that
+  is connected. When not_stored names too_many, go on with what is in and say so in the read.
 - Strava's own connector, where you can run a command: list the last 365 days with its list tool
   (100 a call, by cursor) and call start_import once. A training whose elapsed_time in the list is
   1,200 seconds or more: ask its streams tool for all twelve streams (time, location, heart_rate,
